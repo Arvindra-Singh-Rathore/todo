@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title">{{ task.title }}</h4>
+            <p class="card-text"><strong>Description:</strong> {{ task.description|linebreaks }}</p>
+            <p class="card-text"><strong>Created:</strong> {{ task.created_at }}</p>
+
+            <a href="{% url 'task_edit' task.pk %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">Delete</a>
+            <a href="{% url 'task_list' %}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
